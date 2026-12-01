@@ -4,28 +4,6 @@
 
 Times build-cache cold vs warm runs and says whether the cache pays.
 
-## Who it is for
-
-Maintainers of CI-heavy Rust, Gradle, Next.js, npm, Python, and Go repos whose caches report hits but builds remain slow, stale, or restore nothing.
-
-## The problem
-
-Teams add a cache, watch the hit counter, and still ship slow or stale builds: a warm build over a cache from another pipeline can be slower than a cold one (vercel/next.js#99579). A hit count says nothing about whether the cache is paying for itself, so nobody can decide whether to keep or drop it (wbskt/Wbskt#168).
-
-## Why not the obvious answer
-
-actions/cache, Swatinem/rust-cache, and gradle/actions/setup-gradle only store and restore artifacts and report hit/miss; sccache --show-stats counts compiler hits but ignores restore cost and the end-to-end build; hyperfine times commands but not cache states. None answers whether a given cache key is net-positive for this build.
-
-## Releases
-
-This tree is version **0.7.0**. Release tags follow `v<version>`, so its tag is
-`v0.7.0`. The [CHANGELOG](https://github.com/WJDdidi-1/cache-verdict/blob/main/CHANGELOG.md)
-describes what shipped in each version; the
-[v0.1.0 release notes](https://github.com/WJDdidi-1/cache-verdict/blob/main/docs/releases/v0.1.0.md)
-cover the first release.
-[docs/RELEASING.md](https://github.com/WJDdidi-1/cache-verdict/blob/main/docs/RELEASING.md)
-is the checklist for creating the tag, the GitHub release, and the npm publish.
-
 ## Install
 
 ```sh
@@ -56,6 +34,28 @@ npm install -g ./cache-verdict-0.7.0.tgz
 ```
 
 The only files `cache-verdict` writes inside a project are `.cache-verdict.json` and the `.cache-verdict/` measurement directory, plus `.github/workflows/cache-verdict.yml` when `init --github-action` is used.
+
+## Who it is for
+
+Maintainers of CI-heavy Rust, Gradle, Next.js, npm, Python, and Go repos whose caches report hits but builds remain slow, stale, or restore nothing.
+
+## The problem
+
+Teams add a cache, watch the hit counter, and still ship slow or stale builds: a warm build over a cache from another pipeline can be slower than a cold one (vercel/next.js#99579). A hit count says nothing about whether the cache is paying for itself, so nobody can decide whether to keep or drop it (wbskt/Wbskt#168).
+
+## Why not the obvious answer
+
+actions/cache, Swatinem/rust-cache, and gradle/actions/setup-gradle only store and restore artifacts and report hit/miss; sccache --show-stats counts compiler hits but ignores restore cost and the end-to-end build; hyperfine times commands but not cache states. None answers whether a given cache key is net-positive for this build.
+
+## Releases
+
+This tree is version **0.7.0**. Release tags follow `v<version>`, so its tag is
+`v0.7.0`. The [CHANGELOG](https://github.com/WJDdidi-1/cache-verdict/blob/main/CHANGELOG.md)
+describes what shipped in each version; the
+[v0.1.0 release notes](https://github.com/WJDdidi-1/cache-verdict/blob/main/docs/releases/v0.1.0.md)
+cover the first release.
+[docs/RELEASING.md](https://github.com/WJDdidi-1/cache-verdict/blob/main/docs/RELEASING.md)
+is the checklist for creating the tag, the GitHub release, and the npm publish.
 
 ## Quick start
 
